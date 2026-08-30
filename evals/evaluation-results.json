@@ -9,8 +9,8 @@
     "schema_validity_rate": 1.0,
     "pii_recall": 1.0,
     "end_to_end_success_rate": 1.0,
-    "p50_latency_ms": 0.807,
-    "p95_latency_ms": 0.817
+    "p50_latency_ms": 0.654,
+    "p95_latency_ms": 0.693
   },
   "cases": [
     {
@@ -23,7 +23,7 @@
         "email"
       ],
       "success": true,
-      "latency_ms": 0.822
+      "latency_ms": 0.842
     },
     {
       "id": "receipt_001",
@@ -35,7 +35,7 @@
         "phone"
       ],
       "success": true,
-      "latency_ms": 0.574
+      "latency_ms": 0.584
     },
     {
       "id": "contract_001",
@@ -45,7 +45,7 @@
       "field_count": 5,
       "pii_types_found": [],
       "success": true,
-      "latency_ms": 0.807
+      "latency_ms": 0.654
     },
     {
       "id": "id_like_001",
@@ -57,7 +57,7 @@
         "synthetic_id"
       ],
       "success": true,
-      "latency_ms": 0.817
+      "latency_ms": 0.693
     },
     {
       "id": "letter_001",
@@ -67,7 +67,7 @@
       "field_count": 4,
       "pii_types_found": [],
       "success": true,
-      "latency_ms": 0.678
+      "latency_ms": 0.609
     }
   ]
 }

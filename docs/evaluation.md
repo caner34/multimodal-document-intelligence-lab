@@ -31,5 +31,5 @@ Latest local run:
 | Field exact match | 1.0000 |
 | PII recall | 1.0000 |
 | End-to-end success rate | 1.0000 |
-| p50 latency | 0.807 ms |
-| p95 latency | 0.817 ms |
+| p50 latency | 0.654 ms |
+| p95 latency | 0.693 ms |
