@@ -1,0 +1,7 @@
+Document Type: Synthetic ID
+Document ID: SYN-ID-8842
+Name: Example Person
+Date of Birth: 1990-01-01
+Expires: 2030-01-01
+
+This is a synthetic ID-like fixture for redaction and extraction tests. It is not a real identity document.

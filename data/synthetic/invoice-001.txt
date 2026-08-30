@@ -1,0 +1,11 @@
+Document Type: Invoice
+Invoice Number: INV-2026-1042
+Vendor: Northwind Industrial Supplies
+Currency: USD
+Subtotal: 11800.00
+VAT: 2124.00
+Total: 13924.00
+Due Date: 2026-04-30
+Contact: finance@example.test
+
+This synthetic invoice covers replacement sensor kits for a maintenance project.

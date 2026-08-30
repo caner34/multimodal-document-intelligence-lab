@@ -1,0 +1,69 @@
+[
+  {
+    "id": "invoice_001",
+    "path": "data/synthetic/invoice-001.txt",
+    "expected_type": "invoice",
+    "expected_orientation": "upright",
+    "expected_fields": {
+      "invoice_number": "INV-2026-1042",
+      "vendor": "Northwind Industrial Supplies",
+      "currency": "USD",
+      "total_amount": 13924.0,
+      "due_date": "2026-04-30"
+    },
+    "expected_pii_types": ["email"]
+  },
+  {
+    "id": "receipt_001",
+    "path": "data/synthetic/receipt-001.txt",
+    "expected_type": "receipt",
+    "expected_orientation": "upright",
+    "expected_fields": {
+      "merchant": "Lima Field Services",
+      "transaction_date": "2026-03-21",
+      "total_amount": 486.75,
+      "payment_method": "Corporate card ending 0100"
+    },
+    "expected_pii_types": ["phone"]
+  },
+  {
+    "id": "contract_001",
+    "path": "data/synthetic/contract-001.txt",
+    "expected_type": "contract",
+    "expected_orientation": "upright",
+    "expected_fields": {
+      "contract_id": "CTR-2026-77",
+      "party_a": "Andes Industrial Projects",
+      "party_b": "Northwind Analytics LLC",
+      "effective_date": "2026-05-01",
+      "renewal_notice_days": 45.0
+    },
+    "expected_pii_types": []
+  },
+  {
+    "id": "id_like_001",
+    "path": "data/synthetic/id-like-001.txt",
+    "expected_type": "id_like",
+    "expected_orientation": "upright",
+    "expected_fields": {
+      "document_id": "SYN-ID-8842",
+      "full_name": "Example Person",
+      "date_of_birth": "1990-01-01",
+      "expires": "2030-01-01"
+    },
+    "expected_pii_types": ["synthetic_id"]
+  },
+  {
+    "id": "letter_001",
+    "path": "data/synthetic/letter-001.txt",
+    "expected_type": "letter",
+    "expected_orientation": "upright",
+    "expected_fields": {
+      "sender": "Procurement Office",
+      "recipient": "Northwind Industrial Supplies",
+      "subject": "Delivery schedule confirmation",
+      "date": "2026-02-14"
+    },
+    "expected_pii_types": []
+  }
+]

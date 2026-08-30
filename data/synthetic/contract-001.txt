@@ -1,0 +1,8 @@
+Document Type: Service Agreement
+Contract ID: CTR-2026-77
+Party A: Andes Industrial Projects
+Party B: Northwind Analytics LLC
+Effective Date: 2026-05-01
+Renewal Notice Days: 45
+
+The agreement covers analytics support for operational forecasting and dashboard maintenance.

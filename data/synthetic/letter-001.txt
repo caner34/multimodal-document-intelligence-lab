@@ -1,0 +1,10 @@
+Document Type: Letter
+Date: 2026-02-14
+Sender: Procurement Office
+Recipient: Northwind Industrial Supplies
+Subject: Delivery schedule confirmation
+
+Dear supplier, this synthetic letter confirms the revised delivery schedule for replacement sensors.
+
+Sincerely,
+Procurement Office
