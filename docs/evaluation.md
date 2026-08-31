@@ -8,28 +8,15 @@ The golden dataset in `evals/golden_documents.json` covers five synthetic docume
 - synthetic ID-like document
 - letter
 
-`scripts/run_evaluation.py` measures:
+`scripts/run_evaluation.py` runs the same pipeline used by the API and writes results to `evals/evaluation-results.json`.
 
-- classification accuracy
-- macro precision, recall, and F1
-- orientation accuracy
+The checks are expected-value regression checks:
+
+- classification match
+- orientation match
 - field-level exact match
-- schema-validity rate
-- PII recall
-- end-to-end success rate
-- p50 and p95 latency
+- PII type recall
+- end-to-end fixture success
+- local fixture-path latency
 
-The default evaluation is deterministic and does not use LLM-as-judge.
-
-Latest local run:
-
-| Metric | Value |
-|---|---:|
-| Classification accuracy | 1.0000 |
-| Classification macro F1 | 1.0000 |
-| Orientation accuracy | 1.0000 |
-| Field exact match | 1.0000 |
-| PII recall | 1.0000 |
-| End-to-end success rate | 1.0000 |
-| p50 latency | 0.654 ms |
-| p95 latency | 0.693 ms |
+The default path is deterministic and does not use LLM-as-judge. It uses text fixtures that stand in for OCR output, so the latency and quality numbers are not production OCR metrics.

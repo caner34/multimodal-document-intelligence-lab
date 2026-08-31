@@ -1,14 +1,25 @@
 # document-intelligence-pipeline
 
-Clean-room document AI lab for OCR-oriented processing, document classification, structured extraction, PII detection/redaction, quality control, evaluation, and FastAPI serving.
+A small document-processing pipeline for OCR-oriented inputs, quality checks,
+document classification, structured extraction, PII redaction, and API serving.
 
-Project status: Independent Demonstration / Reference Implementation
+The default path uses synthetic text fixtures so the pipeline can be tested
+without external OCR services. An optional Tesseract adapter is available for
+local image and PDF experiments.
 
-This repository uses synthetic documents only. It is inspired by general professional experience in document AI, but it contains no employer/client code, private prompts, confidential schemas, customer data, internal screenshots, credentials, or proprietary datasets.
+The examples are synthetic. This repository does not contain employer or client documents.
 
-## What This Demonstrates
+## Pipeline
 
-The project models a production-minded document intelligence pipeline:
+The current version covers a narrow path:
+
+- validate an uploaded file
+- read text through an OCR adapter boundary
+- run simple quality checks
+- classify the document with rules
+- extract typed fields
+- detect and redact a few synthetic PII patterns
+- return a typed result with trace IDs and stage latency
 
 ```mermaid
 flowchart LR
@@ -20,26 +31,61 @@ flowchart LR
     F --> G[PII detection and redaction]
     G --> H[Business validation]
     H --> I[Typed result with trace and latency]
-    I --> J[Evaluation metrics]
+    I --> J[Regression checks]
 ```
 
-The default CI path processes synthetic text fixtures that represent OCR output. An optional Tesseract OCR adapter is included for image/PDF experiments where local OCR tooling is available.
+## Default fixture path
 
-## Capabilities
+The default OCR adapter reads `.txt` fixtures from `data/synthetic/`. Those files represent text that would normally come from OCR. This makes the regression suite deterministic, but it does not measure image OCR quality.
 
-- file validation and size limits
-- text fixture OCR path for deterministic tests
-- optional open-source Tesseract OCR adapter
-- heuristic quality checks for orientation, blur proxy, brightness, and resolution
-- rule-based document classification
-- typed structured extraction for invoices, receipts, contracts, synthetic ID-like documents, and letters
-- synthetic PII detection and redaction
-- stage latency and trace IDs
-- golden dataset evaluation
-- FastAPI upload endpoint
-- tests, linting, Docker, and reproducible commands
+The classifier and extractor are rule-based. That is intentional for this repository: the behavior is transparent, quick to test, and easy to inspect during changes.
 
-## Run Locally
+## Regression fixtures
+
+Golden references live in `evals/golden_documents.json`. Running `python scripts/run_evaluation.py` writes measured output to `evals/evaluation-results.json`.
+
+The current regression set contains five synthetic fixtures:
+
+- invoice
+- receipt
+- contract
+- ID-like synthetic document
+- letter
+
+All five currently pass the expected classification, orientation,
+structured-field, schema, and PII checks. The raw JSON contains per-case results
+and latency.
+
+The fixture suite is intended to catch implementation regressions and keep the
+example reproducible. It is not an estimate of real-world OCR, classification,
+or extraction accuracy.
+
+Local latency is reported for the fixture path. It should not be compared with
+production OCR or hosted multimodal model latency.
+
+## Image and PDF experimentation
+
+The upload endpoint accepts `.txt`, `.pdf`, `.png`, `.jpg`, and `.jpeg` files. It enforces a size limit, stores uploads only in a temporary file, processes the document, and removes the temporary file.
+
+The optional Tesseract adapter is the place to experiment with real OCR. That path depends on local OCR tooling and is not required for CI.
+
+## Security and privacy
+
+The API validates file extensions and upload size, uses temporary storage, and
+removes uploaded files after processing. The PII examples are synthetic.
+
+Production use would still need malware scanning, PDF sandboxing, authentication,
+authorization, retention controls, and privacy-aware logging.
+
+## Limitations
+
+- Quality checks are transparent heuristics, not a learned document-quality model.
+- The fixture set has one clean example per primary type.
+- The rules do not handle broad layout variation.
+- The optional OCR path depends on local Tesseract setup and is outside the
+  default CI path.
+
+## Run locally
 
 ```bash
 python -m venv .venv
@@ -55,53 +101,8 @@ Start the API:
 uvicorn document_intelligence.api:app --reload
 ```
 
-## API
+API endpoints:
 
 - `GET /health`
 - `GET /ready`
 - `POST /process`
-
-The upload endpoint accepts `.txt`, `.pdf`, `.png`, `.jpg`, and `.jpeg` files, enforces a size limit, stores uploads only in a temporary file, processes the document, and removes the temporary file.
-
-## Evaluation
-
-Golden references live in `evals/golden_documents.json`. Running `python scripts/run_evaluation.py` writes measured output to `evals/evaluation-results.json`.
-
-The evaluation measures:
-
-- document classification accuracy, precision, recall, and F1
-- orientation accuracy
-- field-level exact match
-- schema validity
-- PII recall
-- end-to-end success rate
-- p50 and p95 latency
-
-These are clean-room demo metrics over synthetic fixtures, not production claims.
-
-Latest local evaluation:
-
-| Metric | Value |
-|---|---:|
-| Classification accuracy | 1.0000 |
-| Classification macro precision | 1.0000 |
-| Classification macro recall | 1.0000 |
-| Classification macro F1 | 1.0000 |
-| Orientation accuracy | 1.0000 |
-| Field exact match | 1.0000 |
-| Schema validity rate | 1.0000 |
-| PII recall | 1.0000 |
-| End-to-end success rate | 1.0000 |
-| p50 latency | 0.654 ms |
-| p95 latency | 0.693 ms |
-
-## Security And Privacy
-
-Documents are treated as untrusted input. Production deployments should add malware scanning, PDF sandboxing, authentication, authorization, rate limits, retention controls, prompt-injection testing for multimodal providers, and privacy-aware logging.
-
-## Limitations
-
-- Quality checks are transparent heuristics, not a learned document-quality model.
-- Default OCR uses text fixtures for reproducibility; real OCR requires optional local dependencies and Tesseract installation.
-- The classifier and extractor are deterministic reference implementations, not a replacement for a trained model on broad document types.
-- The synthetic dataset is small by design so it can run quickly in CI.

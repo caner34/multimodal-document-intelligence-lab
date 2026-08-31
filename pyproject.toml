@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "document-intelligence-pipeline"
 version = "0.1.0"
-description = "Clean-room multimodal document AI lab for OCR, classification, extraction, PII handling, evaluation, and API engineering."
+description = "Document processing pipeline for OCR, classification, structured extraction, PII handling, evaluation, and FastAPI serving."
 requires-python = ">=3.11"
 dependencies = [
     "fastapi>=0.111",

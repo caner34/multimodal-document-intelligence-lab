@@ -2,7 +2,7 @@
 
 ## Context
 
-OCR and multimodal providers can be slow, platform-dependent, or credential-dependent. A portfolio repository should still be runnable in CI and interviews.
+OCR and multimodal providers can be slow, platform-dependent, or credential-dependent. The default path should still be runnable in CI without paid services or local OCR tools.
 
 ## Decision
 

@@ -1,2 +1,1 @@
-"""Clean-room multimodal document intelligence reference implementation."""
-
+"""Document intelligence pipeline for synthetic OCR fixtures."""

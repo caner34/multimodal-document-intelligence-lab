@@ -1,13 +1,13 @@
-# ADR 002: Prefer Transparent Heuristics For The Reference Implementation
+# ADR 002: Prefer Transparent Heuristics For The Fixture Path
 
 ## Context
 
-Small portfolio datasets can make complex classifiers look more impressive than they are. Heavy models would add setup cost without improving the evidence this repository needs to show.
+Small fixture datasets can make complex classifiers look more capable than they are. Heavy models would add setup cost without improving the current regression coverage.
 
 ## Decision
 
-Use transparent classification, extraction, and quality-control heuristics for the clean-room reference implementation.
+Use transparent classification, extraction, and quality-control heuristics for the default fixture path.
 
 ## Consequences
 
-The behavior is easy to inspect, test, and criticize. A production implementation could replace individual stages with learned models while preserving the same schemas, evaluation metrics, and API boundary.
+The behavior is easy to inspect, test, and criticize. A larger implementation could replace individual stages with learned models while preserving the same schemas, evaluation metrics, and API boundary.
