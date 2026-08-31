@@ -1,4 +1,4 @@
-# document-intelligence-pipeline
+# Document Intelligence Pipeline
 
 A small document-processing pipeline for OCR-oriented inputs, quality checks,
 document classification, structured extraction, PII redaction, and API serving.
@@ -39,6 +39,39 @@ flowchart LR
 The default OCR adapter reads `.txt` fixtures from `data/synthetic/`. Those files represent text that would normally come from OCR. This makes the regression suite deterministic, but it does not measure image OCR quality.
 
 The classifier and extractor are rule-based. That is intentional for this repository: the behavior is transparent, quick to test, and easy to inspect during changes.
+
+## Synthetic invoice example
+
+One checked fixture starts as OCR-like text:
+
+```text
+Document Type: Invoice
+Invoice Number: INV-2026-1042
+Vendor: Northwind Industrial Supplies
+Currency: USD
+Total: 13924.00
+Due Date: 2026-04-30
+Contact: finance@example.test
+```
+
+The deterministic pipeline classifies it as `invoice`, extracts typed fields,
+and redacts the synthetic email value:
+
+```json
+{
+  "document_type": "invoice",
+  "invoice_number": "INV-2026-1042",
+  "vendor": "Northwind Industrial Supplies",
+  "currency": "USD",
+  "total_amount": 13924.0,
+  "due_date": "2026-04-30",
+  "pii": ["email"]
+}
+```
+
+Related professional article:
+[Legal Document Classifier: How AI is Transforming Know Your Business](https://medium.com/@dataspecta/legal-document-classifier-how-ai-is-transforming-know-your-business-064239f9e048).
+Caner Burc BASKAYA is publicly listed as a co-author.
 
 ## Regression fixtures
 
