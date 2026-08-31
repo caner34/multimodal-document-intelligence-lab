@@ -1,4 +1,4 @@
-# multimodal-document-intelligence-lab
+# document-intelligence-pipeline
 
 Clean-room document AI lab for OCR-oriented processing, document classification, structured extraction, PII detection/redaction, quality control, evaluation, and FastAPI serving.
 
