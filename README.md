@@ -75,18 +75,16 @@ Caner Burc BASKAYA is publicly listed as a co-author.
 
 ## Related professional figures
 
-The public article includes architecture figures for the professional Legal
-Document Classifier system. They are copied here with reuse permission and should
-not be read as diagrams of this repository's small synthetic fixture path.
+The related article includes a professional Legal Document Classifier
+architecture figure. It is copied here with reuse permission and should not be
+read as a diagram of this repository's small synthetic fixture path.
 
-![Public Legal Document Classifier architecture figure from the DataSpecta article](docs/assets/legal-document-classifier-architecture-professional.png)
-
-![Public multimodal processing figure from the DataSpecta Legal Document Classifier article](docs/assets/legal-document-classifier-multimodal-professional.png)
+![Legal Document Classifier architecture figure from the related article](docs/assets/legal-document-classifier-architecture-professional-white-bg.png)
 
 ## Article-reported professional metrics
 
-These values come from the public DataSpecta article and refer to the
-professional system, not this repository's deterministic regression fixtures.
+These values come from the related article and refer to the professional system,
+not this repository's deterministic regression fixtures.
 
 | Metric | Value | Qualification |
 |---|---:|---|
