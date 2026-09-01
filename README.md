@@ -73,6 +73,27 @@ Related professional article:
 [Legal Document Classifier: How AI is Transforming Know Your Business](https://medium.com/@dataspecta/legal-document-classifier-how-ai-is-transforming-know-your-business-064239f9e048).
 Caner Burc BASKAYA is publicly listed as a co-author.
 
+## Related professional figures
+
+The public article includes architecture figures for the professional Legal
+Document Classifier system. They are copied here with reuse permission and should
+not be read as diagrams of this repository's small synthetic fixture path.
+
+![Public Legal Document Classifier architecture figure from the DataSpecta article](docs/assets/legal-document-classifier-architecture-professional.png)
+
+![Public multimodal processing figure from the DataSpecta Legal Document Classifier article](docs/assets/legal-document-classifier-multimodal-professional.png)
+
+## Article-reported professional metrics
+
+These values come from the public DataSpecta article and refer to the
+professional system, not this repository's deterministic regression fixtures.
+
+| Metric | Value | Qualification |
+|---|---:|---|
+| Processing speed | 8 seconds/document | Professional article claim; not public repo fixture latency. |
+| Classification cost | US$0.007/classification | Professional article claim. |
+| Audit trail coverage | 100% | Article states all classifications are logged. |
+
 ## Regression fixtures
 
 Golden references live in `evals/golden_documents.json`. Running `python scripts/run_evaluation.py` writes measured output to `evals/evaluation-results.json`.
