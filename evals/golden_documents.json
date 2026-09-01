@@ -19,7 +19,7 @@
     "expected_type": "receipt",
     "expected_orientation": "upright",
     "expected_fields": {
-      "merchant": "Lima Field Services",
+      "merchant": "Atlas Field Services",
       "transaction_date": "2026-03-21",
       "total_amount": 486.75,
       "payment_method": "Corporate card ending 0100"

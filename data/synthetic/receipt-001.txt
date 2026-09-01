@@ -1,8 +1,8 @@
 Document Type: Receipt
-Merchant: Lima Field Services
+Merchant: Atlas Field Services
 Transaction Date: 2026-03-21
 Paid: 486.75
-Currency: PEN
+Currency: USD
 Payment Method: Corporate card ending 0100
 Phone: +1-555-0100
 
